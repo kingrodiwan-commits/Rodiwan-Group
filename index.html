@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rodiwan Group | Official Website</title>
+<meta name="description" content="Rodiwan Group - Brass Band, Scouting, Songwriting, Film Scripts, Stories, Novels and Web Development.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--black:#090a0b;
+--dark:#121416;
+--gold:#d7ad55;
+--lightgold:#f2d58d;
+--white:#eee8dc;
+--muted:#aaa397;
+--border:#38332b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;line-height:1.7}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+.container{width:92%;max-width:1180px;margin:auto}
+header{position:sticky;top:0;z-index:100;background:#070808;border-bottom:1px solid var(--border)}
+nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:2px}
+.logo-symbol{height:45px;width:45px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:800 27px Georgia}
+.logo small{display:block;color:var(--gold);font-size:9px;letter-spacing:3px}
+.navlinks{display:flex;align-items:center;gap:17px;font-size:12px;color:#c4bcae}
+.navlinks a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:1px solid var(--gold);color:var(--gold);padding:8px 13px;font-size:21px}
+.gold{color:var(--gold)}
+.eyebrow{font-size:11px;color:var(--gold);font-weight:bold;letter-spacing:3px;text-transform:uppercase}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}
+h1{font-size:clamp(43px,7vw,76px);margin:18px 0}
+h2{font-size:clamp(31px,4vw,45px);margin:12px 0}
+h3{font-size:23px}
+p{color:var(--muted)}
+.hero{min-height:620px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.52)),url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-content{max-width:730px;padding:80px 0}
+.hero p{font-size:18px;max-width:650px;color:#ddd4c5}
+.btn{display:inline-block;background:var(--gold);color:#15110a;border:1px solid var(--gold);padding:12px 21px;font-weight:800;cursor:pointer}
+.btn:hover{background:var(--lightgold)}
+.btn-outline{background:transparent;color:var(--gold)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.section{padding:75px 0}
+.section-dark{background:var(--dark);border-block:1px solid var(--border)}
+.section-heading{max-width:700px;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.service-card{display:block;background:var(--dark);border:1px solid var(--border);transition:.25s;overflow:hidden}
+.service-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.service-card img{width:100%;height:210px;object-fit:cover;filter:saturate(.75)}
+.card-content{padding:22px}
+.card-content h3{margin:0;color:var(--white)}
+.card-content p{font-size:14px}
+.readmore{color:var(--gold);font-size:13px;font-weight:bold}
+.page{display:none;min-height:70vh}
+.page.active{display:block}
+.page-banner{padding:100px 0;background-position:center;background-size:cover;background-color:#151515}
+.page-banner h1{max-width:800px}
+.page-banner p{max-width:650px;font-size:17px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.split img{width:100%;height:390px;object-fit:cover;border:1px solid var(--border)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.gallery img{height:180px;width:100%;object-fit:cover}
+.panel{background:var(--dark);padding:27px;border:1px solid var(--border)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;color:var(--gold);font-weight:bold}
+input,textarea,select{background:#080a0b;color:var(--white);border:1px solid #494238;padding:13px;width:100%;border-radius:2px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:1px solid var(--gold)}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.form-actions button{font-weight:bold}
+.note{font-size:11px;color:#928a7d}
+.contact{background:#111315;padding:55px 0;border-top:1px solid var(--border)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.contact a{color:var(--gold)}
+footer{border-top:1px solid var(--border);padding:27px 0;color:#8e887e;font-size:12px}
+.back{color:var(--gold);display:inline-block;margin-top:20px}
+.map{display:inline-block;color:var(--gold);text-decoration:underline;margin-top:10px}
+@media(max-width:850px){
+.navlinks{display:none;position:absolute;top:78px;left:0;right:0;background:#080909;padding:20px 5%;flex-direction:column;align-items:flex-start;max-height:75vh;overflow:auto}
+.navlinks.open{display:flex}
+.menu{display:block}
+.grid{grid-template-columns:1fr 1fr}
+.split,.contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+.grid,.formgrid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.hero{min-height:530px}
+.gallery{grid-template-columns:1fr 1fr}
+.gallery img{height:135px}
+.section{padding:55px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container">
+<a href="#home" class="logo" onclick="showPage('home')">
+<span class="logo-symbol">R</span>
+<span>RODIWAN GROUP<small>CREATIVITY · SERVICE · IMPACT</small></span>
+</a>
+<button class="menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+<div class="navlinks">
+<a href="#home" onclick="showPage('home')">Home</a>
+<a href="#brass-band" onclick="showPage('brass-band')">Brass Band</a>
+<a href="#scouting" onclick="showPage('scouting')">Scouting</a>
+<a href="#songwriting" onclick="showPage('songwriting')">Songwriting</a>
+<a href="#film-scripts" onclick="showPage('film-scripts')">Film Scripts</a>
+<a href="#stories" onclick="showPage('stories')">Stories & Novels</a>
+<a href="#web-development" onclick="showPage('web-development')">Web Development</a>
+<a href="#contact" onclick="showPage('home')">Contact</a>
+</div>
+</nav>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+<div class="hero">
+<div class="container hero-content">
+<div class="eyebrow">Independent creativity · Kampala, Uganda</div>
+<h1>Ideas become <span class="gold">impact.</span></h1>
+<p>Welcome to Rodiwan Group — bringing together music, scouting, storytelling, writing and digital creativity under one name.</p>
+<div class="actions">
+<a class="btn" href="#services">Explore our services</a>
+<a class="btn btn-outline" href="#contact">Contact us</a>
+</div>
+</div>
+</div>
+
+<section class="section" id="services">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">What we do</div>
+<h2>Our <span class="gold">Services</span></h2>
+<p>Choose a service to explore its details and make your enquiry directly.</p>
+</div>
+
+<div class="grid">
+
+<a class="service-card" href="#brass-band" onclick="showPage('brass-band')">
+<img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=900&q=85">
+<div class="card-content"><h3>Scouts Brass Band</h3><p>Music and performances for events and ceremonies.</p><span class="readmore">Explore service →</span></div>
+</a>
+
+<a class="service-card" href="#scouting" onclick="showPage('scouting')">
+<img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=85">
+<div class="card-content"><h3>Scouting in Schools</h3><p>Leadership, teamwork and scouting programmes.</p><span class="readmore">Explore service →</span></div>
+</a>
+
+<a class="service-card" href="#songwriting" onclick="showPage('songwriting')">
+<img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=85">
+<div class="card-content"><h3>Songwriting</h3><p>Original songs created around your ideas.</p><span class="readmore">Explore service →</span></div>
+</a>
+
+<a class="service-card" href="#film-scripts" onclick="showPage('film-scripts')">
+<img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=85">
+<div class="card-content"><h3>Film Script Writing</h3><p>Film stories, scenes and screenplays.</p><span class="readmore">Explore service →</span></div>
+</a>
+
+<a class="service-card" href="#stories" onclick="showPage('stories')">
+<img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=85">
+<div class="card-content"><h3>Stories & Novels</h3><p>Creative writing from short stories to novels.</p><span class="readmore">Explore service →</span></div>
+</a>
+
+<a class="service-card" href="#web-development" onclick="showPage('web-development')">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85">
+<div class="card-content"><h3>Web Development</h3><p>Modern websites for businesses and projects.</p><span class="readmore">Explore service →</span></div>
+</a>
+
+</div>
+</div>
+</section>
+
+<section class="section section-dark">
+<div class="container split">
+<div>
+<div class="eyebrow">About Rodiwan Group</div>
+<h2>One group. <span class="gold">Many creative directions.</span></h2>
+<p>Founded by Abdul-rahim Rodiwan Yasin Babu, known as Rodiwan, our group brings together creative services and projects through a shared commitment to quality, discipline and imagination.</p>
+<p>From live music and scouting to original writing and digital solutions, we believe in turning ideas into meaningful work.</p>
+</div>
+<div class="panel">
+<div class="logo-symbol">R</div>
+<h3>RODIWAN GROUP</h3>
+<p class="gold">CREATIVITY · SERVICE · IMPACT</p>
+<p>Mengo, Kampala, Uganda</p>
+</div>
+</div>
+</section>
+</section>
+
+<!-- BRASS BAND PAGE -->
+<section id="brass-band" class="page">
+<div class="page-banner" style="background-image:linear-gradient(90deg,#000d,#0008),url('https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=1600&q=85')">
+<div class="container">
+<div class="eyebrow">Rodiwan Group service</div>
+<h1>Scouts <span class="gold">Brass Band</span></h1>
+<p>Bring energy, music and memorable performances to your special occasion.</p>
+<a href="#brass-form" class="btn">Book the brass band</a>
+</div>
+</div>
+<div class="section">
+<div class="container split">
+<div><h2>Make your event <span class="gold">memorable.</span></h2><p>Our Scouts Brass Band service is available for event enquiries, ceremonies, school functions and community occasions. Tell us about your event so we can discuss availability and arrangements.</p></div>
+<img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=900&q=85">
+</div>
+<div class="container gallery">
+<img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=600&q=80">
+<img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=80">
+<img src="https://images.unsplash.com/photo-1461784180009-21121b2f7e2c?auto=format&fit=crop&w=600&q=80">
+</div>
+</div>
+<div class="section section-dark" id="brass-form">
+<div class="container split">
+<div><div class="eyebrow">Make an enquiry</div><h2>Book our <span class="gold">Brass Band</span></h2><p>Fill in your event information and send it directly to us using WhatsApp, SMS or email.</p></div>
+<div class="panel"><form onsubmit="sendEnquiry(event,'Scouts Brass Band')"><div class="formgrid">
+<div class="field"><label>Your name</label><input name="Name" required></div>
+<div class="field"><label>Phone number</label><input name="Phone" type="tel" required></div>
+<div class="field"><label>Event date</label><input name="Event date" type="date" required></div>
+<div class="field"><label>Event type</label><input name="Event type" placeholder="Wedding, ceremony..." required></div>
+<div class="field full"><label>Event location</label><input name="Location" required></div>
+<div class="field full"><label>Event details</label><textarea name="Details" placeholder="Time, duration, audience and other requirements" required></textarea></div>
+</div><div class="form-actions"><button class="btn" type="submit" data-send="whatsapp">WhatsApp</button><button class="btn btn-outline" type="submit" data-send="sms">SMS</button><button class="btn btn-outline" type="submit" data-send="email">Email</button></div></form></div>
+</div>
+</div>
+</section>
+
+<!-- SCOUTING PAGE -->
+<section id="scouting" class="page">
+<div class="page-banner" style="background-image:linear-gradient(90deg,#000d,#0008),url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1600&q=85')">
+<div class="container"><div class="eyebrow">Rodiwan Group service</div><h1>Scouting in <span class="gold">Schools</span></h1><p>Supporting schools through scouting activities, teamwork, leadership and practical learning.</p><a href="#scouting-form" class="btn">Make an enquiry</a></div>
+</div>
+<div class="section"><div class="container split"><div><h2>Building <span class="gold">young leaders.</span></h2><p>We welcome enquiries from schools interested in scouting programmes, activities and guidance. Tell us about your school and what you would like to establish.</p></div><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85"></div></div>
+<div class="section section-dark" id="scouting-form"><div class="container split"><div><h2>School programme enquiry</h2><p>Share your school's details and the programme you are interested in.</p></div><div class="panel"><form onsubmit="sendEnquiry(event,'Scouting in Schools')"><div class="formgrid">
+<div class="field"><label>Your name</label><input name="Name" required></div>
+<div class="field"><label>Phone number</label><input name="Phone" required></div>
+<div class="field"><label>School name</label><input name="School name" required></div>
+<div class="field"><label>Preferred start date</label><input name="Start date" type="date"></div>
+<div class="field full"><label>School location</label><input name="Location" required></div>
+<div class="field full"><label>Programme requirements</label><textarea name="Requirements" placeholder="Number of learners, age groups and activities..." required></textarea></div>
+</div><div class="form-actions"><button class="btn" type="submit" data-send="whatsapp">WhatsApp</button><button class="btn btn-outline" type="submit" data-send="sms">SMS</button><button class="btn btn-outline" type="submit" data-send="email">Email</button></div></form></div></div></div>
+</section>
+
+<!-- SONGWRITING PAGE -->
+<section id="songwriting" class="page">
+<div class="page-banner" style="background-image:linear-gradient(90deg,#000d,#0008),url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1600&q=85')">
+<div class="container"><div class="eyebrow">Rodiwan Group service</div><h1><span class="gold">Songwriting</span></h1><p>Original songwriting shaped around your story, message, music and audience.</p><a href="#song-form" class="btn">Request a song</a></div>
+</div>
+<div class="section"><div class="container split"><div><h2>Give your idea a <span class="gold">voice.</span></h2><p>Whether you have a theme, a message or just the beginning of an idea, tell us what kind of song you want to create.</p></div><img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=900&q=85"></div></div>
+<div class="section section-dark" id="song-form"><div class="container split"><div><h2>Songwriting enquiry</h2><p>Share your song concept and requirements.</p></div><div class="panel"><form onsubmit="sendEnquiry(event,'Songwriting')"><div class="formgrid">
+<div class="field"><label>Your name</label><input name="Name" required></div>
+<div class="field"><label>Phone number</label><input name="Phone" required></div>
+<div class="field"><label>Song title or idea</label><input name="Song idea" required></div>
+<div class="field"><label>Music genre</label><input name="Genre" placeholder="Gospel, pop, etc."></div>
+<div class="field"><label>Language</label><input name="Language"></div>
+<div class="field"><label>Deadline</label><input name="Deadline" type="date"></div>
+<div class="field full"><label>Song requirements</label><textarea name="Requirements" required></textarea></div>
+</div><div class="form-actions"><button class="btn" type="submit" data-send="whatsapp">WhatsApp</button><button class="btn btn-outline" type="submit" data-send="sms">SMS</button><button class="btn btn-outline" type="submit" data-send="email">Email</button></div></form></div></div></div>
+</section>
+
+<!-- FILM SCRIPTS PAGE -->
+<section id="film-scripts" class="page">
+<div class="page-banner" style="background-image:linear-gradient(90deg,#000d,#0008),url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1600&q=85')">
+<div class="container"><div class="eyebrow">Rodiwan Group service</div><h1>Film Script <span class="gold">Writing</span></h1><p>Developing stories, characters and screenplays for creative productions.</p><a href="#film-form" class="btn">Request script writing</a></div>
+</div>
+<div class="section"><div class="container split"><div><h2>Stories made for the <span class="gold">screen.</span></h2><p>Share your film idea, genre and vision. We can discuss the development of a script for your project.</p></div><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=900&q=85"></div></div>
+<div class="section section-dark" id="film-form"><div class="container split"><div><h2>Film script enquiry</h2><p>Tell us about your production.</p></div><div class="panel"><form onsubmit="sendEnquiry(event,'Film Script Writing')"><div class="formgrid">
+<div class="field"><label>Your name</label><input name="Name" required></div>
+<div class="field"><label>Phone number</label><input name="Phone" required></div>
+<div class="field"><label>Project title</label><input name="Project title"></div>
+<div class="field"><label>Film type</label><input name="Film type" placeholder="Short film, series..."></div>
+<div class="field"><label>Genre</label><input name="Genre"></div>
+<div class="field"><label>Expected length</label><input name="Length"></div>
+<div class="field full"><label>Story idea and requirements</label><textarea name="Requirements" required></textarea></div>
+</div><div class="form-actions"><button class="btn" type="submit" data-send="whatsapp">WhatsApp</button><button class="btn btn-outline" type="submit" data-send="sms">SMS</button><button class="btn btn-outline" type="submit" data-send="email">Email</button></div></form></div></div></div>
+</section>
+
+<!-- STORIES PAGE -->
+<section id="stories" class="page">
+<div class="page-banner" style="background-image:linear-gradient(90deg,#000d,#0008),url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1600&q=85')">
+<div class="container"><div class="eyebrow">Rodiwan Group service</div><h1>Stories & <span class="gold">Novels</span></h1><p>Creative storytelling, novels and written narratives developed around your ideas.</p><a href="#story-form" class="btn">Request writing</a></div>
+</div>
+<div class="section"><div class="container split"><div><h2>Every great book begins with an <span class="gold">idea.</span></h2><p>Bring your story concept, characters or theme. Discuss short stories, novels and other creative writing projects with us.</p></div><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=85"></div></div>
+<div class="section section-dark" id="story-form"><div class="container split"><div><h2>Book writing enquiry</h2><p>Tell us what you want written.</p></div><div class="panel"><form onsubmit="sendEnquiry(event,'Story Writing and Novels')"><div class="formgrid">
+<div class="field"><label>Your name</label><input name="Name" required></div>
+<div class="field"><label>Phone number</label><input name="Phone" required></div>
+<div class="field"><label>Book or story title</label><input name="Title"></div>
+<div class="field"><label>Genre</label><input name="Genre"></div>
+<div class="field"><label>Target readers</label><input name="Target readers"></div>
+<div class="field"><label>Expected length</label><input name="Expected length"></div>
+<div class="field full"><label>Story idea and requirements</label><textarea name="Requirements" required></textarea></div>
+</div><div class="form-actions"><button class="btn" type="submit" data-send="whatsapp">WhatsApp</button><button class="btn btn-outline" type="submit" data-send="sms">SMS</button><button class="btn btn-outline" type="submit" data-send="email">Email</button></div></form></div></div></div>
+</section>
+
+<!-- WEB DEVELOPMENT PAGE -->
+<section id="web-development" class="page">
+<div class="page-banner" style="background-image:linear-gradient(90deg,#000d,#0008),url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=85')">
+<div class="container"><div class="eyebrow">Rodiwan Group service</div><h1>Web <span class="gold">Development</span></h1><p>Professional websites for businesses, organisations, creators and projects.</p><a href="#web-form" class="btn">Request a website</a></div>
+</div>
+<div class="section"><div class="container split"><div><h2>Build your digital <span class="gold">presence.</span></h2><p>We create modern websites that help businesses and projects present their services, display information and connect with customers.</p></div><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85"></div></div>
+<div class="section section-dark" id="web-form"><div class="container split"><div><h2>Website development enquiry</h2><p>Describe your website and the features you need.</p></div><div class="panel"><form onsubmit="sendEnquiry(event,'Web Development')"><div class="formgrid">
+<div class="field"><label>Your name</label><input name="Name" required></div>
+<div class="field"><label>Phone number</label><input name="Phone" required></div>
+<div class="field"><label>Business or project name</label><input name="Business name" required></div>
+<div class="field"><label>Website type</label><input name="Website type" placeholder="Business, portfolio..."></div>
+<div class="field"><label>Number of pages</label><input name="Pages"></div>
+<div class="field"><label>Deadline</label><input name="Deadline" type="date"></div>
+<div class="field full"><label>Desired features and requirements</label><textarea name="Requirements" required></textarea></div>
+</div><div class="form-actions"><button class="btn" type="submit" data-send="whatsapp">WhatsApp</button><button class="btn btn-outline" type="submit" data-send="sms">SMS</button><button class="btn btn-outline" type="submit" data-send="email">Email</button></div></form></div></div></div>
+</section>
+
+</main>
+
+<section class="contact" id="contact">
+<div class="container contact-grid">
+<div><div class="eyebrow">Get in touch</div><h2>Let's work <span class="gold">together.</span></h2><p>Contact Rodiwan Group for bookings, collaborations and service enquiries.</p></div>
+<div>
+<p><b>Phone / SMS:</b> +256 751 620 933</p>
+<p><b>WhatsApp:</b> +256 789 233 838</p>
+<p><b>Email:</b> kingrodiwan@gmail.com</p>
+<p><b>Location:</b> Mengo, Kampala, Uganda</p>
+<a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Mengo%2C+Kampala%2C+Uganda">Open Google Maps directions →</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+© 2026 Rodiwan Group. All rights reserved.
+</div>
+</footer>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
+const target=document.getElementById(id);
+if(target)target.classList.add('active');
+document.querySelector('.navlinks').classList.remove('open');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function sendEnquiry(event,service){
+event.preventDefault();
+const form=event.target;
+const data=new FormData(form);
+let message='RODIWAN GROUP - '+service+' ENQUIRY\n\n';
+for(const [key,value] of data.entries()){
+if(String(value).trim())message+=key+': '+value+'\n';
+}
+const text=encodeURIComponent(message);
+const method=event.submitter.dataset.send;
+if(method==='whatsapp'){
+window.open('https://wa.me/256789233838?text='+text,'_blank');
+}
+if(method==='sms'){
+window.location.href='sms:+256751620933?body='+text;
+}
+if(method==='email'){
+window.location.href='mailto:kingrodiwan@gmail.com?subject='+encodeURIComponent(service+' enquiry')+'&body='+text;
+}
+}
+
+function loadPage(){
+const id=location.hash.replace('#','');
+if(id && document.getElementById(id)?.classList.contains('page')){
+showPage(id);
+}else{
+showPage('home');
+}
+}
+window.addEventListener('hashchange',loadPage);
+loadPage();
+</script>
+
+</body>
+</html>
